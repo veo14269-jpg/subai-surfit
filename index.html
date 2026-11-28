@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1032" />
+  <meta name="description" content="SUBAI SURFIT — um endless runner 3D. Corra, desvie dos trens, colete moedas e dispute o ranking online." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>SUBAI SURFIT — Endless Runner 3D</title>
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Jogo 3D SUBAI SURFIT"></canvas>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-mini"><span class="brand-dot"></span> SUBAI SURFIT</div>
+        <div class="top-actions">
+          <div id="wallet-pill" class="wallet-pill">🪙 <b id="wallet-value">0</b></div>
+          <div id="connection-pill" class="connection-pill"><i></i><span>OFFLINE</span></div>
+          <button id="account-open" class="icon-btn" aria-label="Conta" title="Conta">♙</button>
+          <button id="sound-toggle" class="icon-btn" aria-label="Som" title="Som">♫</button>
+        </div>
+      </header>
+
+      <section id="menu-screen" class="screen active">
+        <div class="menu-center">
+          <div class="logo-block">
+            <div class="logo-title">SUBAI <span>SURFIT</span></div>
+            <div class="logo-subtitle">E N D L E S S&nbsp; R U N N E R&nbsp; 3 D</div>
+          </div>
+          <div class="mode-switch">
+            <button id="mode-classic" class="mode-btn selected">CLÁSSICO</button>
+            <button id="mode-nocoins" class="mode-btn">NO COINS</button>
+          </div>
+          <button id="play-btn" class="primary-btn play-btn">JOGAR <span>▶</span></button>
+          <div class="menu-grid">
+            <button class="menu-tile" data-open="skins"><span>✦</span> SKINS</button>
+            <button class="menu-tile" data-open="maps"><span>▧</span> MAPAS</button>
+            <button class="menu-tile" data-open="trails"><span>〰</span> TRILHAS</button>
+            <button class="menu-tile" data-open="ranking"><span>♜</span> RANKING</button>
+          </div>
+          <div class="menu-foot"><span>DESLIZE PARA MOVER</span><span>VERSÃO 1.0</span></div>
+        </div>
+      </section>
+
+      <section id="game-hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-chip"><span>🪙</span><b id="hud-coins">0</b></div>
+          <div class="hud-chip timer-chip" id="hud-time">00:00.00</div>
+          <button id="pause-btn" class="hud-menu-btn">Ⅱ MENU</button>
+        </div>
+        <button id="boost-btn" class="boost-btn" aria-label="Escudo" title="Escudo temporário">⚡</button>
+        <div class="hud-bottom-hint">← → MOVER &nbsp; • &nbsp; ↑ PULAR &nbsp; • &nbsp; ↓ DESLIZAR</div>
+        <div id="online-players" class="online-players">0 CORREDORES ONLINE</div>
+        <div class="touch-controls" aria-label="Controles de toque">
+          <div class="touch-side"><button data-control="left">◀</button><button data-control="right">▶</button></div>
+          <div class="touch-side vertical"><button data-control="jump">⬆</button><button data-control="slide">⬇</button></div>
+        </div>
+      </section>
+
+      <section id="selector-screen" class="modal-screen hidden">
+        <div class="modal-card selector-card">
+          <button class="close-btn" data-close aria-label="Fechar">✕</button>
+          <div class="modal-kicker" id="selector-kicker">PERSONAGENS</div>
+          <h2 id="selector-title">ESCOLHA SUA SKIN</h2>
+          <div class="character-preview"><div id="character-symbol" class="character-symbol">🦖</div></div>
+          <div class="character-name" id="character-name">Dino</div>
+          <div class="selector-arrows">
+            <button id="character-prev" class="round-btn" aria-label="Anterior">‹</button>
+            <span id="character-count">1 / 19</span>
+            <button id="character-next" class="round-btn" aria-label="Próximo">›</button>
+          </div>
+          <div id="selector-description" class="selector-description">Corredor clássico</div>
+          <button id="selector-confirm" class="primary-btn small-primary">EQUIPAR</button>
+        </div>
+      </section>
+
+      <section id="simple-modal" class="modal-screen hidden">
+        <div class="modal-card wide-card">
+          <button class="close-btn" data-close aria-label="Fechar">✕</button>
+          <div class="modal-kicker" id="simple-kicker">SUBAI SURFIT</div>
+          <h2 id="simple-title">SELECIONE</h2>
+          <div id="simple-content" class="simple-content"></div>
+        </div>
+      </section>
+
+      <section id="auth-modal" class="modal-screen hidden">
+        <div class="modal-card auth-card">
+          <button class="close-btn" data-close aria-label="Fechar">✕</button>
+          <div class="modal-kicker">JOGUE ONLINE</div>
+          <h2 id="auth-title">SUA CONTA</h2>
+          <p class="modal-copy">Crie uma conta para salvar seus recordes e encontrar outros corredores. Não precisa de e-mail.</p>
+          <div id="auth-current" class="auth-current hidden"></div>
+          <div class="auth-tabs">
+            <button id="tab-login" class="auth-tab active" type="button">ENTRAR</button>
+            <button id="tab-register" class="auth-tab" type="button">CRIAR CONTA</button>
+          </div>
+          <form id="auth-form" class="auth-form">
+            <label>Nome de usuário<input id="auth-username" name="username" minlength="3" maxlength="18" autocomplete="username" required placeholder="SeuNick" /></label>
+            <label>Senha<input id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo 8 caracteres" /></label>
+            <button id="auth-submit" class="primary-btn small-primary" type="submit">ENTRAR</button>
+          </form>
+          <button id="logout-btn" class="secondary-btn hidden" type="button">SAIR DA CONTA</button>
+          <div id="auth-feedback" class="feedback" aria-live="polite"></div>
+          <p class="tiny-note">Use uma senha exclusiva. A senha não é salva no navegador.</p>
+        </div>
+      </section>
+
+      <section id="pause-modal" class="modal-screen hidden">
+        <div class="modal-card pause-card">
+          <div class="modal-kicker">CORRIDA PAUSADA</div>
+          <h2>PAUSA</h2>
+          <button id="resume-btn" class="primary-btn small-primary">CONTINUAR</button>
+          <button id="restart-btn" class="secondary-btn">RECOMEÇAR</button>
+          <button id="quit-btn" class="secondary-btn">MENU PRINCIPAL</button>
+        </div>
+      </section>
+
+      <section id="gameover-modal" class="modal-screen hidden">
+        <div class="modal-card pause-card gameover-card">
+          <div class="modal-kicker">VOCÊ FOI PEGO!</div>
+          <h2>FIM DE JOGO</h2>
+          <div class="result-grid">
+            <div><span>DISTÂNCIA</span><b id="result-distance">0 m</b></div>
+            <div><span>MOEDAS</span><b id="result-coins">0</b></div>
+            <div><span>TEMPO</span><b id="result-time">00:00</b></div>
+          </div>
+          <div id="result-status" class="feedback"></div>
+          <button id="again-btn" class="primary-btn small-primary">JOGAR NOVAMENTE</button>
+          <button id="result-menu-btn" class="secondary-btn">MENU PRINCIPAL</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

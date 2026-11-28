@@ -1,0 +1,28 @@
+CORREÇÃO DO BUILD DO CLOUDFLARE
+
+O erro "Failed to resolve /src/main.js" significa que a pasta src não foi enviada para a raiz do repositório.
+
+IMPORTANTE: depois de extrair este ZIP, envie TODO o conteúdo para a raiz do repositório GitHub, mantendo as pastas.
+
+A estrutura precisa ficar exatamente assim:
+
+index.html
+package.json
+vite.config.js
+wrangler.jsonc
+src/main.js
+src/game.js
+src/styles.css
+worker/index.js
+public/favicon.svg
+
+Não deixe index.html na raiz e os arquivos JavaScript dentro de outra pasta chamada subai-surfit.
+Não renomeie main.js e não remova a pasta src.
+
+Cloudflare Workers & Pages:
+Build command: npm run build
+Deploy command: npx wrangler deploy
+Build output directory: dist
+
+O arquivo src/main.js deve aparecer no GitHub neste caminho:
+https://github.com/veo14269-jpg/subai-surfit/blob/main/src/main.js

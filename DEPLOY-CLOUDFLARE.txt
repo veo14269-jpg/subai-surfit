@@ -1,0 +1,18 @@
+BUILD COMMAND:
+npm run build
+
+DEPLOY COMMAND:
+npx wrangler deploy
+
+OUTPUT DIRECTORY:
+dist
+
+LOCAL DEV:
+npm install
+npm run dev
+
+WORKER + WEBSOCKET LOCAL:
+npm run build
+npm run dev:worker
+
+IMPORTANTE: mantenha wrangler.jsonc e a migração da Durable Object LobbyHub. O Durable Object armazena contas, moedas, skins e recordes.
